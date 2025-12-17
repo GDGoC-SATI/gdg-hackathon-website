@@ -86,19 +86,73 @@ const portalFragmentShader = `
   }
 `;
 
-// Obsidian block component
-const ObsidianBlock = ({ position }: { position: [number, number, number] }) => {
+// Cohesive obsidian frame - watertight structure
+const ObsidianFrame = () => {
+  const obsidianMaterial = useMemo(() => (
+    <meshStandardMaterial 
+      color="#1a0a2e" 
+      roughness={0.3}
+      metalness={0.7}
+      emissive="#2d1b4e"
+      emissiveIntensity={0.15}
+    />
+  ), []);
+
+  const blockSize = 0.4;
+  const frameWidth = 3; // blocks wide inner
+  const frameHeight = 4; // blocks tall inner
+  
   return (
-    <mesh position={position}>
-      <boxGeometry args={[0.5, 0.5, 0.5]} />
-      <meshStandardMaterial 
-        color="#1a0a2e" 
-        roughness={0.3}
-        metalness={0.7}
-        emissive="#2d1b4e"
-        emissiveIntensity={0.1}
-      />
-    </mesh>
+    <group>
+      {/* Bottom row - solid base */}
+      {[-1.5, -1, -0.5, 0, 0.5, 1, 1.5].map((x, i) => (
+        <mesh key={`bottom-${i}`} position={[x * blockSize, -frameHeight/2 * blockSize - blockSize/2, 0]}>
+          <boxGeometry args={[blockSize, blockSize, blockSize]} />
+          {obsidianMaterial}
+        </mesh>
+      ))}
+      
+      {/* Top row - solid top */}
+      {[-1.5, -1, -0.5, 0, 0.5, 1, 1.5].map((x, i) => (
+        <mesh key={`top-${i}`} position={[x * blockSize, frameHeight/2 * blockSize + blockSize/2, 0]}>
+          <boxGeometry args={[blockSize, blockSize, blockSize]} />
+          {obsidianMaterial}
+        </mesh>
+      ))}
+      
+      {/* Left pillar - continuous */}
+      {[-1.5, -0.5, 0.5, 1.5].map((y, i) => (
+        <mesh key={`left-${i}`} position={[-1.5 * blockSize, y * blockSize, 0]}>
+          <boxGeometry args={[blockSize, blockSize, blockSize]} />
+          {obsidianMaterial}
+        </mesh>
+      ))}
+      
+      {/* Right pillar - continuous */}
+      {[-1.5, -0.5, 0.5, 1.5].map((y, i) => (
+        <mesh key={`right-${i}`} position={[1.5 * blockSize, y * blockSize, 0]}>
+          <boxGeometry args={[blockSize, blockSize, blockSize]} />
+          {obsidianMaterial}
+        </mesh>
+      ))}
+
+      {/* Inner edge blocks for depth */}
+      {/* Left inner edge */}
+      {[-1, 0, 1].map((y, i) => (
+        <mesh key={`left-inner-${i}`} position={[-1.1 * blockSize, y * blockSize, -blockSize * 0.3]}>
+          <boxGeometry args={[blockSize * 0.3, blockSize, blockSize * 0.4]} />
+          {obsidianMaterial}
+        </mesh>
+      ))}
+      
+      {/* Right inner edge */}
+      {[-1, 0, 1].map((y, i) => (
+        <mesh key={`right-inner-${i}`} position={[1.1 * blockSize, y * blockSize, -blockSize * 0.3]}>
+          <boxGeometry args={[blockSize * 0.3, blockSize, blockSize * 0.4]} />
+          {obsidianMaterial}
+        </mesh>
+      ))}
+    </group>
   );
 };
 
@@ -120,37 +174,12 @@ const Portal = ({ onClick, isTransitioning }: PortalProps) => {
     }
   });
 
-  // Generate obsidian frame positions (Minecraft portal shape: 4 wide, 5 tall inside)
-  const framePositions: [number, number, number][] = [];
-  
-  // Bottom row
-  for (let x = -1; x <= 1; x++) {
-    framePositions.push([x * 0.5, -1.25, 0]);
-  }
-  // Top row
-  for (let x = -1; x <= 1; x++) {
-    framePositions.push([x * 0.5, 1.25, 0]);
-  }
-  // Left column
-  for (let y = -1; y <= 1; y++) {
-    framePositions.push([-0.75, y * 0.5, 0]);
-  }
-  // Right column
-  for (let y = -1; y <= 1; y++) {
-    framePositions.push([0.75, y * 0.5, 0]);
-  }
-  // Corner pieces
-  framePositions.push([-0.75, -1.25, 0]);
-  framePositions.push([0.75, -1.25, 0]);
-  framePositions.push([-0.75, 1.25, 0]);
-  framePositions.push([0.75, 1.25, 0]);
+  const blockSize = 0.4;
 
   return (
     <group ref={groupRef} position={[0, 0, 0]}>
       {/* Obsidian Frame */}
-      {framePositions.map((pos, index) => (
-        <ObsidianBlock key={index} position={pos} />
-      ))}
+      <ObsidianFrame />
       
       {/* Portal Surface */}
       <mesh 
@@ -160,7 +189,7 @@ const Portal = ({ onClick, isTransitioning }: PortalProps) => {
         onPointerOver={() => document.body.style.cursor = 'pointer'}
         onPointerOut={() => document.body.style.cursor = 'default'}
       >
-        <planeGeometry args={[1.2, 2]} />
+        <planeGeometry args={[blockSize * 2.2, blockSize * 3.2]} />
         <shaderMaterial
           ref={materialRef}
           vertexShader={portalVertexShader}
@@ -175,7 +204,7 @@ const Portal = ({ onClick, isTransitioning }: PortalProps) => {
       <Sparkles
         count={100}
         size={2}
-        scale={[1.5, 2.5, 0.5]}
+        scale={[1.2, 1.8, 0.5]}
         position={[0, 0, 0.2]}
         color="#8A2BE2"
         speed={0.5}
@@ -185,7 +214,7 @@ const Portal = ({ onClick, isTransitioning }: PortalProps) => {
       <Sparkles
         count={50}
         size={3}
-        scale={[2.5, 3.5, 1]}
+        scale={[2, 2.5, 1]}
         position={[0, 0, 0]}
         color="#DDA0DD"
         speed={0.3}

@@ -2,13 +2,12 @@ import { Suspense, useRef, useEffect } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { 
   Stars, 
-  Cloud, 
-  Environment,
   Float,
   Sparkles
 } from '@react-three/drei';
 import * as THREE from 'three';
 import Portal from './Portal';
+import VoxelClouds from './VoxelClouds';
 
 interface SceneProps {
   inNether: boolean;
@@ -36,7 +35,7 @@ const AnimatedCamera = ({ isTransitioning, inNether }: { isTransitioning: boolea
   return null;
 };
 
-// Overworld environment
+// Overworld environment with voxel clouds
 const OverworldEnvironment = () => {
   return (
     <>
@@ -60,16 +59,8 @@ const OverworldEnvironment = () => {
         position={[0, 50, 0]} 
       />
       
-      {/* Blocky clouds */}
-      <group position={[0, 3, -5]}>
-        <Cloud 
-          opacity={0.8} 
-          speed={0.2} 
-          segments={20}
-          bounds={[10, 2, 2]}
-          color="#FFFFFF"
-        />
-      </group>
+      {/* Voxel Minecraft-style clouds */}
+      <VoxelClouds />
       
       {/* Stars (faint, day sky) */}
       <Stars 

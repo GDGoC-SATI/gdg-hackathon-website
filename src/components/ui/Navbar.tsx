@@ -5,7 +5,22 @@ interface NavbarProps {
 }
 
 const Navbar = ({ inNether }: NavbarProps) => {
-  const navItems = ['Home', 'About', 'Contact'];
+  const scrollToSection = (id: string) => {
+    if (id === 'home') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      const element = document.getElementById(id);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+  };
+
+  const navItems = [
+    { id: 'home', label: 'Home' },
+    { id: 'about', label: 'About' },
+    { id: 'contact', label: 'Contact' },
+  ];
 
   return (
     <motion.nav
@@ -17,9 +32,10 @@ const Navbar = ({ inNether }: NavbarProps) => {
       <div className="max-w-7xl mx-auto flex items-center justify-between">
         {/* Logo */}
         <motion.div 
-          className="flex items-center gap-3"
+          className="flex items-center gap-3 cursor-pointer"
           whileHover={{ scale: 1.05 }}
           transition={{ type: 'spring', stiffness: 400 }}
+          onClick={() => scrollToSection('home')}
         >
           <div className={`
             w-10 h-10 rounded-sm flex items-center justify-center
@@ -43,15 +59,16 @@ const Navbar = ({ inNether }: NavbarProps) => {
         <div className="hidden md:flex items-center gap-2">
           {navItems.map((item, index) => (
             <motion.button
-              key={item}
+              key={item.id}
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 * index + 0.3, duration: 0.4 }}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
+              onClick={() => scrollToSection(item.id)}
               className="minecraft-btn text-[10px]"
             >
-              {item}
+              {item.label}
             </motion.button>
           ))}
         </div>
