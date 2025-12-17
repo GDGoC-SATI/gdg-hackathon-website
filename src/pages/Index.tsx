@@ -5,6 +5,8 @@ import Navbar from '@/components/ui/Navbar';
 import HeroOverlay from '@/components/ui/HeroOverlay';
 import ThemeCards from '@/components/ui/ThemeCards';
 import TransitionOverlay from '@/components/ui/TransitionOverlay';
+import AboutSection from '@/components/ui/AboutSection';
+import ContactSection from '@/components/ui/ContactSection';
 
 const Index = () => {
   const [inNether, setInNether] = useState(false);
@@ -41,76 +43,78 @@ const Index = () => {
   }, [isTransitioning]);
 
   return (
-    <main className={`min-h-screen transition-colors duration-1000 ${inNether ? 'nether' : ''}`}>
+    <main className={`transition-colors duration-1000 ${inNether ? 'nether' : ''}`}>
       {/* SEO */}
       <h1 className="sr-only">GDGOC SATI Vidisha Hackathon - Build Your Reality</h1>
       
-      {/* 3D Scene Background */}
-      <Scene 
-        inNether={inNether} 
-        onPortalClick={handlePortalClick}
-        isTransitioning={isTransitioning}
-      />
+      {/* Hero Section - Full viewport */}
+      <section id="home" className="relative h-screen">
+        {/* 3D Scene Background */}
+        <Scene 
+          inNether={inNether} 
+          onPortalClick={handlePortalClick}
+          isTransitioning={isTransitioning}
+        />
 
-      {/* Navigation */}
-      <Navbar inNether={inNether} />
+        {/* Navigation */}
+        <Navbar inNether={inNether} />
 
-      {/* Transition Effect */}
-      <TransitionOverlay 
-        isVisible={isTransitioning} 
-        toNether={!inNether}
-      />
+        {/* Transition Effect */}
+        <TransitionOverlay 
+          isVisible={isTransitioning} 
+          toNether={!inNether}
+        />
 
-      {/* Content Layer */}
-      <AnimatePresence mode="wait">
-        {!inNether && !isTransitioning && (
-          <motion.div
-            key="overworld"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.5 }}
-          >
-            <HeroOverlay onPortalClick={handlePortalClick} />
-          </motion.div>
-        )}
-
-        {inNether && !isTransitioning && (
-          <motion.div
-            key="nether"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.5 }}
-          >
-            <ThemeCards onReturn={handleReturnToOverworld} />
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* Ember particles for Nether */}
-      {inNether && (
-        <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-          {[...Array(30)].map((_, i) => (
+        {/* Content Layer */}
+        <AnimatePresence mode="wait">
+          {!inNether && !isTransitioning && (
             <motion.div
-              key={i}
-              className="absolute w-1 h-1 bg-ember rounded-full animate-ember"
-              style={{
-                left: `${Math.random() * 100}%`,
-                animationDelay: `${Math.random() * 8}s`,
-                animationDuration: `${6 + Math.random() * 4}s`,
-              }}
-            />
-          ))}
-        </div>
-      )}
+              key="overworld"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.5 }}
+            >
+              <HeroOverlay onPortalClick={handlePortalClick} />
+            </motion.div>
+          )}
 
-      {/* Footer info */}
-      <div className="fixed bottom-4 left-4 z-20">
-        <p className={`text-xs ${inNether ? 'text-foreground/50' : 'text-foreground/70'}`}>
-          © 2024 GDGOC SATI Vidisha
-        </p>
-      </div>
+          {inNether && !isTransitioning && (
+            <motion.div
+              key="nether"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.5 }}
+            >
+              <ThemeCards onReturn={handleReturnToOverworld} />
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* Ember particles for Nether */}
+        {inNether && (
+          <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
+            {[...Array(30)].map((_, i) => (
+              <motion.div
+                key={i}
+                className="absolute w-1 h-1 bg-ember rounded-full animate-ember"
+                style={{
+                  left: `${Math.random() * 100}%`,
+                  animationDelay: `${Math.random() * 8}s`,
+                  animationDuration: `${6 + Math.random() * 4}s`,
+                }}
+              />
+            ))}
+          </div>
+        )}
+      </section>
+
+      {/* About Section */}
+      <AboutSection />
+
+      {/* Contact Section */}
+      <ContactSection />
     </main>
   );
 };
