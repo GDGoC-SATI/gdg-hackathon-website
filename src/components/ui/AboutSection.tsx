@@ -11,11 +11,11 @@ const AboutSection = () => {
     {
       icon: <Users className="w-8 h-8" />,
       title: 'Team Up',
-      description: 'Form teams of 2-4 members. Solo warriors welcome too!',
+      description: 'Form teams of 2-4 members and collaborate to win!',
     },
     {
       icon: <Zap className="w-8 h-8" />,
-      title: '5 Themes',
+      title: 'Infinite Possibilities',
       description: 'Choose from Stranger Things, Harry Potter, Money Heist, Game of Thrones, or Open Innovation.',
     },
     {
@@ -26,7 +26,7 @@ const AboutSection = () => {
   ];
 
   return (
-    <section id="about" className="min-h-screen bg-nether-dark py-20 px-4 relative overflow-hidden">
+    <section id="about" className="bg-nether-dark py-10 px-4 relative overflow-hidden">
       {/* Background decoration */}
       <div className="absolute inset-0 opacity-10">
         <div className="absolute top-20 left-10 w-32 h-32 bg-primary rotate-12" />

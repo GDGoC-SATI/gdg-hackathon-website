@@ -189,7 +189,7 @@ const Portal = ({ onClick, isTransitioning }: PortalProps) => {
         onPointerOver={() => document.body.style.cursor = 'pointer'}
         onPointerOut={() => document.body.style.cursor = 'default'}
       >
-        <planeGeometry args={[blockSize * 2.2, blockSize * 3.2]} />
+        <planeGeometry args={[blockSize * 2.4, blockSize * 3.6]} />
         <shaderMaterial
           ref={materialRef}
           vertexShader={portalVertexShader}
