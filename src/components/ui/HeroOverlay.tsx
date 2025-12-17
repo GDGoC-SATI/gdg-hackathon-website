@@ -18,7 +18,7 @@ const HeroOverlay = ({ onPortalClick }: HeroOverlayProps) => {
         >
           <span className="w-2 h-2 bg-primary rounded-full animate-pulse" />
           <span className="text-sm font-medium text-foreground">
-            Coming January 2025
+            Coming January 2026
           </span>
         </motion.div>
 

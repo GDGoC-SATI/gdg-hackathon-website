@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { Ghost, Wand2, Banknote, Sword, HelpCircle, ChevronLeft, ChevronRight } from 'lucide-react';
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 
 interface Theme {
   id: string;
@@ -20,7 +20,7 @@ const themes: Theme[] = [
     icon: <Ghost className="w-10 h-10" />,
     gradient: 'from-red-900 via-red-800 to-black',
     description: 'Horror, Mystery & Supernatural Tech',
-    image: 'https://images.unsplash.com/photo-1509248961725-aec71f40529e?w=400&h=300&fit=crop',
+    image: 'http://images.unsplash.com/photo-1562527372-00a214490a28?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8c3RyYW5nZXIlMjB0aGluZ3N8ZW58MHx8MHx8fDA%3D',
   },
   {
     id: 'harry-potter',
@@ -61,13 +61,13 @@ const themes: Theme[] = [
 ];
 
 const cardVariants = {
-  hidden: { 
-    opacity: 0, 
+  hidden: {
+    opacity: 0,
     y: 100,
     scale: 0.8,
   },
-  visible: (i: number) => ({ 
-    opacity: 1, 
+  visible: (i: number) => ({
+    opacity: 1,
     y: 0,
     scale: 1,
     transition: {
@@ -87,27 +87,32 @@ const ThemeCards = ({ onReturn }: ThemeCardsProps) => {
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
 
-  const checkScroll = () => {
-    if (scrollRef.current) {
-      const { scrollLeft, scrollWidth, clientWidth } = scrollRef.current;
-      setCanScrollLeft(scrollLeft > 0);
-      setCanScrollRight(scrollLeft < scrollWidth - clientWidth - 10);
-    }
+  const [currentSlide, setCurrentSlide] = useState(0);
+
+  const handleNext = () => {
+    setCurrentSlide((prev) => (prev + 1) % themes.length);
   };
 
-  const scroll = (direction: 'left' | 'right') => {
-    if (scrollRef.current) {
-      const scrollAmount = 350;
-      scrollRef.current.scrollBy({
-        left: direction === 'left' ? -scrollAmount : scrollAmount,
-        behavior: 'smooth',
-      });
-      setTimeout(checkScroll, 300);
-    }
+  const handlePrev = () => {
+    setCurrentSlide((prev) => (prev - 1 + themes.length) % themes.length);
   };
+
+  useEffect(() => {
+    if (scrollRef.current) {
+      const isMobile = window.innerWidth < 768;
+      const cardWidth = isMobile ? 280 : 320;
+      const gap = 24;
+      const scrollPosition = currentSlide * (cardWidth + gap);
+
+      scrollRef.current.scrollTo({
+        left: scrollPosition,
+        behavior: 'smooth'
+      });
+    }
+  }, [currentSlide]);
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center px-4 py-20">
+    <div className="relative z-10 min-h-screen flex flex-col items-center justify-center px-4 py-20">
       {/* Header */}
       <motion.div
         initial={{ opacity: 0, y: -30 }}
@@ -128,9 +133,8 @@ const ThemeCards = ({ onReturn }: ThemeCardsProps) => {
         {/* Navigation Arrows */}
         <motion.button
           initial={{ opacity: 0 }}
-          animate={{ opacity: canScrollLeft ? 1 : 0.3 }}
-          onClick={() => scroll('left')}
-          disabled={!canScrollLeft}
+          animate={{ opacity: 1 }}
+          onClick={handlePrev}
           className="absolute left-0 top-1/2 -translate-y-1/2 z-20 minecraft-btn p-3 hidden md:block pointer-events-auto"
         >
           <ChevronLeft className="w-6 h-6" />
@@ -138,19 +142,17 @@ const ThemeCards = ({ onReturn }: ThemeCardsProps) => {
 
         <motion.button
           initial={{ opacity: 0 }}
-          animate={{ opacity: canScrollRight ? 1 : 0.3 }}
-          onClick={() => scroll('right')}
-          disabled={!canScrollRight}
+          animate={{ opacity: 1 }}
+          onClick={handleNext}
           className="absolute right-0 top-1/2 -translate-y-1/2 z-20 minecraft-btn p-3 hidden md:block pointer-events-auto"
         >
           <ChevronRight className="w-6 h-6" />
         </motion.button>
 
         {/* Cards Carousel */}
-        <div 
+        <div
           ref={scrollRef}
-          onScroll={checkScroll}
-          className="flex gap-6 overflow-x-auto scrollbar-hide px-4 md:px-12 py-4 snap-x snap-mandatory"
+          className="flex gap-6 overflow-x-auto scrollbar-hide px-4 md:px-12 py-4 snap-x snap-mandatory pointer-events-auto"
           style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
         >
           {themes.map((theme, index) => (
@@ -160,23 +162,23 @@ const ThemeCards = ({ onReturn }: ThemeCardsProps) => {
               variants={cardVariants}
               initial="hidden"
               animate="visible"
-              whileHover={{ 
-                scale: 1.05, 
+              whileHover={{
+                scale: 1.05,
                 y: -10,
                 transition: { duration: 0.2 }
               }}
-              className="theme-card group flex-shrink-0 w-[280px] md:w-[320px] snap-center"
+              className="theme-card group flex-shrink-0 w-[280px] md:w-[320px] snap-center cursor-pointer"
             >
               {/* Theme Image */}
               <div className="relative h-40 mb-4 overflow-hidden rounded-lg">
                 <div className={`absolute inset-0 bg-gradient-to-br ${theme.gradient} opacity-60`} />
-                <img 
-                  src={theme.image} 
+                <img
+                  src={theme.image}
                   alt={theme.title}
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent" />
-                
+
                 {/* Icon overlay */}
                 <div className="absolute bottom-3 right-3">
                   <div className={`w-12 h-12 rounded-lg bg-gradient-to-br ${theme.gradient} flex items-center justify-center shadow-lg`}>
@@ -221,7 +223,7 @@ const ThemeCards = ({ onReturn }: ThemeCardsProps) => {
         transition={{ delay: 1, duration: 0.8, type: 'spring' }}
         className="mt-12 text-center"
       >
-        <h3 
+        <h3
           className="font-pixel text-4xl md:text-6xl lg:text-7xl text-transparent bg-clip-text animate-pulse"
           style={{
             backgroundImage: 'linear-gradient(135deg, #FFAA00 0%, #FF6600 50%, #FFAA00 100%)',
@@ -237,7 +239,7 @@ const ThemeCards = ({ onReturn }: ThemeCardsProps) => {
           transition={{ delay: 1.3 }}
           className="text-foreground/60 mt-4 font-pixel text-xs"
         >
-          January 2025 • SATI Vidisha
+          January 2026 • SATI Vidisha
         </motion.p>
       </motion.div>
 

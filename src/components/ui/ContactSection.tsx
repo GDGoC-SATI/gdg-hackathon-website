@@ -12,25 +12,25 @@ const ContactSection = () => {
     {
       icon: <Linkedin className="w-8 h-8" />,
       label: 'LinkedIn',
-      href: 'https://linkedin.com/company/gdgoc-sati',
+      href: 'https://linkedin.com/company/gdgoc-sati/',
       color: 'from-blue-500 to-blue-700',
     },
     {
       icon: <Youtube className="w-8 h-8" />,
       label: 'YouTube',
-      href: 'https://youtube.com/@gdgocsati',
+      href: 'https://youtube.com/@GDGoCSATI',
       color: 'from-red-600 to-red-800',
     },
     {
       icon: <Instagram className="w-8 h-8" />,
       label: 'Instagram',
-      href: 'https://instagram.com/gdgoc_sati',
+      href: 'https://instagram.com/gdgoc.sati?igsh=d284eTh0amo0MzUx',
       color: 'from-pink-500 via-purple-500 to-orange-500',
     },
     {
       icon: <MessageCircle className="w-8 h-8" />,
       label: 'WhatsApp Community',
-      href: 'https://chat.whatsapp.com/gdgocsati',
+      href: 'https://chat.whatsapp.com/HBuUI0KZ32TCuFhPuoVoS3?mode=ems_share_t',
       color: 'from-green-500 to-green-700',
     },
   ];
@@ -38,7 +38,7 @@ const ContactSection = () => {
   return (
     <section id="contact" className="py-10 px-4 relative overflow-hidden" style={{ background: '#0a0a0a' }}>
       {/* Bedrock-style pattern overlay */}
-      <div 
+      <div
         className="absolute inset-0 opacity-20"
         style={{
           backgroundImage: `repeating-linear-gradient(
@@ -104,24 +104,6 @@ const ContactSection = () => {
           ))}
         </div>
 
-        {/* Contact Email */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <a 
-            href="mailto:gdgoc.sati@gmail.com"
-            className="inline-flex items-center gap-3 glass-card px-6 py-4 hover:border-primary/50 transition-colors group"
-          >
-            <Mail className="w-6 h-6 text-lava group-hover:scale-110 transition-transform" />
-            <span className="text-foreground group-hover:text-primary transition-colors">
-              gdgoc.sati@gmail.com
-            </span>
-          </a>
-        </motion.div>
 
         {/* Footer */}
         <motion.footer
@@ -138,7 +120,7 @@ const ContactSection = () => {
             Samrat Ashok Technological Institute, Vidisha, Madhya Pradesh, India
           </p>
           <p className="text-foreground/30 text-xs mt-4">
-            © 2024 GDGOC SATI. Made with 💜 in the Overworld
+            © 2025 GDGOC SATI. Made with 💜 in the Overworld
           </p>
         </motion.footer>
       </div>

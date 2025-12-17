@@ -14,14 +14,14 @@ const Index = () => {
 
   const handlePortalClick = useCallback(() => {
     if (isTransitioning) return;
-    
+
     setIsTransitioning(true);
-    
+
     // Start transition animation
     setTimeout(() => {
       setInNether(true);
     }, 600);
-    
+
     // End transition
     setTimeout(() => {
       setIsTransitioning(false);
@@ -30,13 +30,13 @@ const Index = () => {
 
   const handleReturnToOverworld = useCallback(() => {
     if (isTransitioning) return;
-    
+
     setIsTransitioning(true);
-    
+
     setTimeout(() => {
       setInNether(false);
     }, 600);
-    
+
     setTimeout(() => {
       setIsTransitioning(false);
     }, 1200);
@@ -46,12 +46,12 @@ const Index = () => {
     <main className={`transition-colors duration-1000 ${inNether ? 'nether' : ''}`}>
       {/* SEO */}
       <h1 className="sr-only">GDGOC SATI Vidisha Hackathon - Build Your Reality</h1>
-      
+
       {/* Hero Section - Full viewport */}
-      <section id="home" className="relative h-screen">
+      <section id="home" className="relative min-h-screen flex flex-col">
         {/* 3D Scene Background */}
-        <Scene 
-          inNether={inNether} 
+        <Scene
+          inNether={inNether}
           onPortalClick={handlePortalClick}
           isTransitioning={isTransitioning}
         />
@@ -60,8 +60,8 @@ const Index = () => {
         <Navbar inNether={inNether} />
 
         {/* Transition Effect */}
-        <TransitionOverlay 
-          isVisible={isTransitioning} 
+        <TransitionOverlay
+          isVisible={isTransitioning}
           toNether={!inNether}
         />
 
