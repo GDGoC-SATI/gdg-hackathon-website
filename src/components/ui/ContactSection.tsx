@@ -36,7 +36,7 @@ const ContactSection = () => {
   ];
 
   return (
-    <section id="contact" className="min-h-screen py-20 px-4 relative overflow-hidden" style={{ background: '#0a0a0a' }}>
+    <section id="contact" className="py-10 px-4 relative overflow-hidden" style={{ background: '#0a0a0a' }}>
       {/* Bedrock-style pattern overlay */}
       <div 
         className="absolute inset-0 opacity-20"

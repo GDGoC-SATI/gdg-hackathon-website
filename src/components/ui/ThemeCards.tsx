@@ -116,7 +116,7 @@ const ThemeCards = ({ onReturn }: ThemeCardsProps) => {
         className="text-center mb-8"
       >
         <h2 className="font-pixel text-2xl md:text-3xl text-lava mb-4 glitch">
-          CHOOSE YOUR REALM
+          EXAMPLE REALMS
         </h2>
         <p className="text-foreground/80 text-lg max-w-2xl mx-auto">
           Each theme opens a portal to unique challenges. Pick your universe and start building.
@@ -131,7 +131,7 @@ const ThemeCards = ({ onReturn }: ThemeCardsProps) => {
           animate={{ opacity: canScrollLeft ? 1 : 0.3 }}
           onClick={() => scroll('left')}
           disabled={!canScrollLeft}
-          className="absolute left-0 top-1/2 -translate-y-1/2 z-10 minecraft-btn p-3 hidden md:block"
+          className="absolute left-0 top-1/2 -translate-y-1/2 z-20 minecraft-btn p-3 hidden md:block pointer-events-auto"
         >
           <ChevronLeft className="w-6 h-6" />
         </motion.button>
@@ -141,7 +141,7 @@ const ThemeCards = ({ onReturn }: ThemeCardsProps) => {
           animate={{ opacity: canScrollRight ? 1 : 0.3 }}
           onClick={() => scroll('right')}
           disabled={!canScrollRight}
-          className="absolute right-0 top-1/2 -translate-y-1/2 z-10 minecraft-btn p-3 hidden md:block"
+          className="absolute right-0 top-1/2 -translate-y-1/2 z-20 minecraft-btn p-3 hidden md:block pointer-events-auto"
         >
           <ChevronRight className="w-6 h-6" />
         </motion.button>

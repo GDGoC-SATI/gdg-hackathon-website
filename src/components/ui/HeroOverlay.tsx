@@ -6,7 +6,7 @@ interface HeroOverlayProps {
 
 const HeroOverlay = ({ onPortalClick }: HeroOverlayProps) => {
   return (
-    <div className="fixed inset-0 flex flex-col items-center justify-center pointer-events-none z-10">
+    <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none z-10">
       {/* Main Content */}
       <div className="text-center px-4 max-w-4xl mx-auto">
         {/* Badge */}
@@ -115,7 +115,6 @@ const HeroOverlay = ({ onPortalClick }: HeroOverlayProps) => {
       >
         {[
           { value: '36', label: 'Hours' },
-          { value: '5', label: 'Themes' },
           { value: '∞', label: 'Possibilities' },
         ].map((stat, index) => (
           <div key={index} className="text-center glass-card px-4 py-2">
